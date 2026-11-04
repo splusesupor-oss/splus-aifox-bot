@@ -15,7 +15,7 @@ AIFox — ربات سروش‌پلاس (Bot API رسمی) — @Aifox_bot
      ردیف ۱: خرید ربات | ارسال گزارش به پشتیبانی
      ردیف ۲: تمدید اشتراک | مهلت باقی‌ماندهٔ گروه
      ردیف ۳: خرید ربات هوش مصنوعی | کانال راهنما
-     ردیف ۴: روباه پلاس (برنامک) | خرید تبلیغات
+     ردیف ۴: روباه پلاس (برنامک) | خرید ممبر کانال و گروه
      ردیف ۵: ساخت فونت | ربات برنامه نویس
   4. خرید ربات -> عکس خرید ربات روباه + متن سایت جدید + دکمهٔ شیشه‌ای
      ورود مستقیم به سایت
@@ -26,8 +26,8 @@ AIFox — ربات سروش‌پلاس (Bot API رسمی) — @Aifox_bot
      ۳ دکمهٔ شیشه‌ای «کانال راهنما» / «سایت خرید» / «گروه تست»
      (آدرس‌ها از aibot_guide_url و aibot_buy_url در config.json)
   7. کانال راهنما -> دکمهٔ inline URL
-  7.5 خرید تبلیغات -> عکس «روباه تبلیغ‌گر» + دکمهٔ شیشه‌ای «سایت خرید
-      تبلیغات» (آدرس از ads_site_url در config.json)
+  7.5 خرید ممبر کانال و گروه -> عکس «پنل افزایش ممبر روباه» + دکمهٔ
+      شیشه‌ای «سایت افزایش پنل ممبر روباه» (آدرس از ads_site_url در config.json)
   7.6 ساخت فونت -> ربات نام انگلیسی کاربر را می‌گیرد (حداکثر ۳۰ کاراکتر،
       فقط A-Z) و همان نام را با ۳۴ استایل یونیکد روی دکمه‌های شیشه‌ای
       نشان می‌دهد؛ با کلیک روی هر دکمه، فقط همان متن فونت‌شده در چت
@@ -105,7 +105,7 @@ MENU_DEADLINE = "⏳ مهلت باقی‌مانده گروه"
 MENU_AIBOT = "🧠 خرید ربات هوش مصنوعی"
 MENU_GUIDE = "📚 کانال راهنما"
 MENU_MINIAPP = "🚀 روباه پلاس (برنامک)"
-MENU_ADS = "📣 خرید تبلیغات"
+MENU_ADS = "👥 خرید ممبر کانال و گروه"
 MENU_FONT = "ساخت فونت"
 MENU_DEVBOT = "🤖 ربات برنامه نویس"
 # همهٔ دکمه‌های منوی اصلی (برای تشخیص «کاربر دکمهٔ منو زد» در حالت‌های میانی)
@@ -122,8 +122,8 @@ MAIN_MENU_TEXT = "🦊 منوی اصلی AIFox\n\nیکی از گزینه‌ها�
 # نسخهٔ چیدمان منوی reply-keyboard. هر بار دکمه‌ای اضافه/حذف شد این عدد را
 # یک واحد زیاد کنید تا کیبورد کاربران قدیمی هم به‌روز شود (کیبورد reply در
 # کلاینت کش می‌شود و فقط با ارسال دوبارهٔ reply_markup عوض می‌شود).
-MENU_KEYBOARD_VERSION = 6
-MENU_UPDATED_NOTE = "🔄 منوی ربات به‌روزرسانی شد (دکمهٔ «سایت بازی» به «خرید ربات هوش مصنوعی» تغییر کرد)."
+MENU_KEYBOARD_VERSION = 7
+MENU_UPDATED_NOTE = "🔄 منوی ربات به‌روزرسانی شد (دکمهٔ «خرید تبلیغات» به «خرید ممبر کانال و گروه» تغییر کرد)."
 
 PURCHASE_CAPTION = (
     "سایت جدید خرید ربات روباه\n\n"
@@ -293,11 +293,16 @@ AIBOT_BUY_BUTTON_TEXT = "🛒 سایت خرید"
 AIBOT_GROUP_BUTTON_TEXT = "👥 گروه تست"
 GUIDE_BUTTON_TEXT = "📚 ورود به کانال راهنما"
 MINIAPP_BUTTON_TEXT = "🚀 ورود به روباه پلاس"
-ADS_BUTTON_TEXT = "📣 سایت خرید تبلیغات"
+ADS_BUTTON_TEXT = "👤 سایت افزایش پنل ممبر روباه"
 ADS_CAPTION = (
-    "📣 روباه تبلیغ‌گر\n\n"
-    "تبلیغ خود را در شبکهٔ روباه ثبت کنید و دیده شوید!\n"
-    "برای ثبت سفارش و مشاهدهٔ تعرفه‌ها، دکمهٔ زیر را بزنید 👇"
+    "یک سایت برای افزایش عضو های کانال و گروه های سروش پلاس خودتون کاملا تضمینی "
+    "میتوانید اول برای اعتماد کمترین قیمت را انتخاب کنید با این سایت و خرید از این "
+    "سایت بهترین و با کیفیت ترین ممبر هارو تحویل بگیرید تا 70% فعال و با بهترین "
+    "قیمت های حال حاضر سروش پلاس\n\n"
+    "دقت کنید که از 2 دقیقه تا 1 ساعت می‌تونه طول بکشه\n\n"
+    "کاملا معتبر و رسمی\n\n"
+    "💌سایت خرید راحت و بدون دردسر\n\n"
+    "https://soroush-plus.osine2.workers.dev/"
 )
 
 # --- ربات برنامه نویس (@acodai) -------------------------------------------
@@ -335,7 +340,7 @@ DEFAULT_CONFIG = {
     "game_site_url": "https://ai-fox.aifox-bot.workers.dev/",
     "deadline_site_url": "https://fox-robah.aifox-bot.workers.dev/",
     "guide_channel_url": "https://splus.ir/Plunfox",
-    "ads_site_url": "https://soroush-ads.osine2.workers.dev/",
+    "ads_site_url": "https://soroush-plus.osine2.workers.dev/",
     "miniapp_url": "https://ai-fox.aifox-bot.workers.dev/",
     "devbot_url": "https://splus.ir/acodai",
     "aibot_guide_url": "https://splus.ir/Aiacod",
@@ -1055,7 +1060,7 @@ def send_aibot_info(user_id):
 
 
 def send_ads_site(user_id):
-    """«📣 خرید تبلیغات» -> عکس روباه تبلیغ‌گر + دکمهٔ شیشه‌ای سایت تبلیغات."""
+    """«👥 خرید ممبر کانال و گروه» -> عکس پنل افزایش ممبر + دکمهٔ شیشه‌ای سایت افزایش ممبر."""
     keyboard = {"inline_keyboard": [
         [{"text": ADS_BUTTON_TEXT, "url": CFG["ads_site_url"]}],
     ]}
@@ -1071,15 +1076,15 @@ def send_ads_site(user_id):
                 "sendPhoto", fields,
                 [("photo", ADS_PHOTO.name, data, "image/jpeg")],
             )
-            log("info", f"عکس + دکمهٔ خرید تبلیغات ارسال شد — user {user_id}")
+            log("info", f"عکس + دکمهٔ خرید ممبر ارسال شد — user {user_id}")
             return
         except NetworkError as exc:
-            log("warn", f"sendPhoto تبلیغات ناموفق ({exc}) — ارسال متنی")
+            log("warn", f"sendPhoto خرید ممبر ناموفق ({exc}) — ارسال متنی")
         except BotError as exc:
-            log("error", f"sendPhoto تبلیغات خطا داد: {exc} — ارسال متنی")
+            log("error", f"sendPhoto خرید ممبر خطا داد: {exc} — ارسال متنی")
     # جایگزین بدون عکس (فایل موجود نیست یا آپلود شکست خورد)
     send_with_retry(user_id, ADS_CAPTION, reply_markup=keyboard)
-    log("info", f"پیام متنی خرید تبلیغات ارسال شد — user {user_id}")
+    log("info", f"پیام متنی خرید ممبر ارسال شد — user {user_id}")
 
 
 def send_guide_channel(user_id):
@@ -1552,7 +1557,7 @@ BOT_COMMANDS = [
     {"command": "menu", "description": "📋 نمایش دوبارهٔ منوی اصلی"},
     {"command": "buy", "description": "💎 خرید / تمدید اشتراک ربات"},
     {"command": "ai", "description": "🧠 خرید ربات هوش مصنوعی"},
-    {"command": "ads", "description": "📣 خرید تبلیغات"},
+    {"command": "ads", "description": "👥 خرید ممبر کانال و گروه"},
     {"command": "font", "description": "🔤 ساخت فونت"},
     {"command": "guide", "description": "📚 کانال راهنما"},
     {"command": "support", "description": "🎧 ارسال گزارش به پشتیبانی"},
