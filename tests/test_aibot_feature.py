@@ -133,7 +133,7 @@ class KeyboardTests(BotTestCase):
         self.assertIn(bot.MENU_AIBOT, bot.MENU_BUTTONS)
 
     def test_keyboard_version_bumped(self):
-        self.assertEqual(bot.MENU_KEYBOARD_VERSION, 6)
+        self.assertEqual(bot.MENU_KEYBOARD_VERSION, 8)
 
     def test_row3_has_aibot_and_guide(self):
         rows = bot.main_reply_keyboard()["keyboard"]

@@ -13,7 +13,7 @@ AIFox — ربات سروش‌پلاس (Bot API رسمی) — @Aifox_bot
      اصلی در همان پیام نمایش داده می‌شود.
   3. منوی اصلی (Reply Keyboard در پایین چت، ۲ دکمه در هر ردیف):
      ردیف ۱: خرید ربات | ارسال گزارش به پشتیبانی
-     ردیف ۲: تمدید اشتراک | مهلت باقی‌ماندهٔ گروه
+     ردیف ۲: سفارش تبلیغات | مهلت باقی‌ماندهٔ گروه
      ردیف ۳: خرید ربات هوش مصنوعی | کانال راهنما
      ردیف ۴: روباه پلاس (برنامک) | خرید ممبر کانال و گروه
      ردیف ۵: ساخت فونت | ربات برنامه نویس
@@ -38,7 +38,10 @@ AIFox — ربات سروش‌پلاس (Bot API رسمی) — @Aifox_bot
   8. ارسال گزارش کاربر به پشتیبان (@osine2) همراه با نام/username/
      شناسهٔ کاربر + نگاشت پایدار تیکت برای برگشت دقیق Reply
      پشتیبان به همان کاربر.
-  9. تمدید اشتراک -> هدایت به صفحهٔ خرید/تمدید سایت.
+  9. سفارش تبلیغات -> عکس روباه با بلندگو + متن «سایت تبلیغات روباه»
+     دقیقاً مثل پیام کانال Foxora.ai (دو نقل‌قول blockquote + متن اصلی
+     بولد + کد تخفیف ADSFOX32) + دکمهٔ شیشه‌ای ورود مستقیم به سایت
+     تبلیغات (آدرس از ads_order_url در config.json).
   10. دستورات مدیریتی مالک (فقط تایپی؛ owner_user_id از config.json):
       «دیدن اعضا» = لیست همه‌کسی که /start زده‌اند (نام، id، وضعیت تایید)؛
       «اطلاع رسانی» = متن بعدی به پیوی همهٔ اعضا بازنشر می‌شود (مثل
@@ -93,6 +96,7 @@ WELCOME_PHOTO = BASE_DIR / "assets" / "start_photo.jpg"
 BUY_PHOTO = BASE_DIR / "assets" / "buy_site.jpg"
 AIBOT_PHOTO = BASE_DIR / "assets" / "ai_bot.jpg"
 ADS_PHOTO = BASE_DIR / "assets" / "ads_site.jpg"
+ADS_ORDER_PHOTO = BASE_DIR / "assets" / "ads_order.jpg"
 DEVBOT_PHOTO = BASE_DIR / "assets" / "programmer_bot.jpg"
 
 START_CAPTION = "برای فعال سازی ربات باید عضو گروه و کانال روباه باشید"
@@ -100,7 +104,12 @@ START_CAPTION = "برای فعال سازی ربات باید عضو گروه و
 VERIFY_CALLBACK = "verify_membership"
 MENU_BUY = "🦊 خرید ربات روباه"
 MENU_REPORT = "🎧 ارسال گزارش به پشتیبانی"
-MENU_EXTEND = "🔄 تمدید اشتراک ربات"
+MENU_ADS_ORDER = "📣 سفارش تبلیغات"
+# نام قدیمی برای سازگاری با کد/تست‌های قبلی (همان دکمهٔ جدید)
+MENU_EXTEND = MENU_ADS_ORDER
+# متن دکمهٔ قبلی «تمدید اشتراک» — کاربران قدیمی هنوز همین متن را روی
+# کیبورد کش‌شده‌شان می‌بینند؛ با زدن آن هم همان «سفارش تبلیغات» باز می‌شود.
+OLD_MENU_EXTEND = "🔄 تمدید اشتراک ربات"
 MENU_DEADLINE = "⏳ مهلت باقی‌مانده گروه"
 MENU_AIBOT = "🧠 خرید ربات هوش مصنوعی"
 MENU_GUIDE = "📚 کانال راهنما"
@@ -110,20 +119,20 @@ MENU_FONT = "ساخت فونت"
 MENU_DEVBOT = "🤖 ربات برنامه نویس"
 # همهٔ دکمه‌های منوی اصلی (برای تشخیص «کاربر دکمهٔ منو زد» در حالت‌های میانی)
 MENU_BUTTONS = (
-    MENU_BUY, MENU_REPORT, MENU_EXTEND, MENU_DEADLINE,
+    MENU_BUY, MENU_REPORT, MENU_ADS_ORDER, MENU_DEADLINE,
     MENU_AIBOT, MENU_GUIDE, MENU_MINIAPP, MENU_ADS, MENU_FONT,
     MENU_DEVBOT,
 )
 # متن دکمه‌های منوی پایین (فعلی + قدیمی). فقط کاربری این دکمه‌ها را دارد که
 # قبلاً عضویتش تأیید شده بوده؛ پس اگر data/pv_state.json از دست رفت (نصب تازه)،
 # با اولین زدن یکی از این دکمه‌ها خودکار دوباره تأیید می‌شود.
-OLD_MEMBER_BUTTONS = MENU_BUTTONS + ("🎮 سایت بازی روباه",)
+OLD_MEMBER_BUTTONS = MENU_BUTTONS + (OLD_MENU_EXTEND, "🎮 سایت بازی روباه")
 MAIN_MENU_TEXT = "🦊 منوی اصلی AIFox\n\nیکی از گزینه‌های زیر را انتخاب کنید:"
 # نسخهٔ چیدمان منوی reply-keyboard. هر بار دکمه‌ای اضافه/حذف شد این عدد را
 # یک واحد زیاد کنید تا کیبورد کاربران قدیمی هم به‌روز شود (کیبورد reply در
 # کلاینت کش می‌شود و فقط با ارسال دوبارهٔ reply_markup عوض می‌شود).
-MENU_KEYBOARD_VERSION = 7
-MENU_UPDATED_NOTE = "🔄 منوی ربات به‌روزرسانی شد (دکمهٔ «خرید تبلیغات» به «خرید ممبر کانال و گروه» تغییر کرد)."
+MENU_KEYBOARD_VERSION = 8
+MENU_UPDATED_NOTE = "🔄 منوی ربات به‌روزرسانی شد (دکمهٔ «تمدید اشتراک ربات» به «سفارش تبلیغات» تغییر کرد)."
 
 PURCHASE_CAPTION = (
     "سایت جدید خرید ربات روباه\n\n"
@@ -134,11 +143,50 @@ PURCHASE_CAPTION = (
 )
 PURCHASE_BUTTON_TEXT = "🦊 ورود مستقیم به سایت خرید ربات روباه"
 
-EXTEND_TEXT = (
-    "🔄 تمدید اشتراک ربات\n\n"
-    "برای تمدید اشتراک، وارد سایت خرید روباه شوید و همان مراحل خرید را "
-    "برای تمدید اشتراک خود طی کنید."
+# --- سفارش تبلیغات (دقیقاً مثل پیام کانال Foxora.ai در اسکرین‌شات) --------
+# ساختار پیام:
+#   ۱) نقل‌قول بالا: «سایت تبلیغات روباه 🛍️»
+#   ۲) متن اصلی (بولد): معرفی + ۵ خط «ارسال ... 💌»
+#   ۳) نقل‌قول پایین: «کد تخفیف 30 هزار تومنی 🎟️»
+#   ۴) کد تخفیف: ADSFOX32 (بدون بولد، وسط‌چین مثل اسکرین‌شات)
+# سه نسخه نگه داشته می‌شود (الگوی send_report_prompt):
+#   تلاش ۱: blockquote + bold (HTML) — دقیقاً مثل اسکرین‌شات
+#   تلاش ۲: فقط bold (HTML) — اگر سرور blockquote را رد کند
+#   تلاش ۳: متن ساده (بدون HTML) — fallback نهایی
+ADS_ORDER_TITLE = "سایت تبلیغات روباه 🛍️"
+ADS_ORDER_INTRO = "این سایت لینک گروه و کانال شمارو تبلیغ خواهد کرد اما از چه راهی ؟"
+ADS_ORDER_LINES = (
+    "ارسال از طریق ربات به گروهها 💌",
+    "ارسال از طریق ربات پشتیبانی به اعضا 💌",
+    "ارسال از طریق ربات هوش مصنوعی 💌",
+    "ارسال به کانال روباه برای ۲۰ دقیقه 💌",
+    "ارسال از طریق ربات روباه به پیوی ها 💌",
 )
+ADS_ORDER_DISCOUNT_TITLE = "کد تخفیف 30 هزار تومنی 🎟️"
+ADS_ORDER_CODE = "ADSFOX32"
+ADS_ORDER_BUTTON_TEXT = "🛍️ ورود مستقیم به سایت تبلیغات روباه"
+
+ADS_ORDER_TEXT_HTML_QUOTE = (
+    f"<blockquote><b>{ADS_ORDER_TITLE}</b></blockquote>\n\n"
+    + f"<b>{ADS_ORDER_INTRO}</b>\n"
+    + "\n".join(f"<b>{line}</b>" for line in ADS_ORDER_LINES)
+    + f"\n\n<blockquote><b>{ADS_ORDER_DISCOUNT_TITLE}</b></blockquote>\n"
+    + ADS_ORDER_CODE
+)
+ADS_ORDER_TEXT_HTML_BOLD = (
+    f"<b>{ADS_ORDER_TITLE}</b>\n\n<b>{ADS_ORDER_INTRO}</b>\n"
+    + "\n".join(f"<b>{line}</b>" for line in ADS_ORDER_LINES)
+    + f"\n\n<b>{ADS_ORDER_DISCOUNT_TITLE}</b>\n"
+    + ADS_ORDER_CODE
+)
+ADS_ORDER_TEXT_PLAIN = (
+    f"{ADS_ORDER_TITLE}\n\n{ADS_ORDER_INTRO}\n"
+    + "\n".join(ADS_ORDER_LINES)
+    + f"\n\n{ADS_ORDER_DISCOUNT_TITLE}\n"
+    + ADS_ORDER_CODE
+)
+# سازگاری با کد قدیمی (EXTEND_TEXT دیگر استفاده نمی‌شود)
+EXTEND_TEXT = ADS_ORDER_TEXT_PLAIN
 
 REPORT_LINE_MAIN = (
     "🎧 گزارش یا پیام خود را همین‌جا ارسال کنید تا برای پشتیبانی ارسال شود"
@@ -341,6 +389,7 @@ DEFAULT_CONFIG = {
     "deadline_site_url": "https://fox-robah.aifox-bot.workers.dev/",
     "guide_channel_url": "https://splus.ir/Plunfox",
     "ads_site_url": "https://soroush-plus.osine2.workers.dev/",
+    "ads_order_url": "https://robah-ads.foxora-ai.workers.dev/",
     "miniapp_url": "https://ai-fox.aifox-bot.workers.dev/",
     "devbot_url": "https://splus.ir/acodai",
     "aibot_guide_url": "https://splus.ir/Aiacod",
@@ -764,6 +813,13 @@ def site_inline_keyboard():
     ]}
 
 
+def ads_order_inline_keyboard():
+    """دکمهٔ مستقیم ورود به وب‌سایت سفارش تبلیغات."""
+    return {"inline_keyboard": [
+        [{"text": ADS_ORDER_BUTTON_TEXT, "url": CFG["ads_order_url"]}],
+    ]}
+
+
 def purchase_inline_keyboard():
     return {"inline_keyboard": [
         [{"text": PURCHASE_BUTTON_TEXT, "url": CFG["site_url"]}],
@@ -1085,6 +1141,51 @@ def send_ads_site(user_id):
     # جایگزین بدون عکس (فایل موجود نیست یا آپلود شکست خورد)
     send_with_retry(user_id, ADS_CAPTION, reply_markup=keyboard)
     log("info", f"پیام متنی خرید ممبر ارسال شد — user {user_id}")
+
+
+def send_ads_order(user_id):
+    """«سفارش تبلیغات» -> تصویر روباه، متن اسکرین‌شات و لینک مستقیم سایت.
+
+    ابتدا blockquote + bold فرستاده می‌شود؛ اگر Soroush API قالب نقل‌قول
+    را نپذیرد، نسخهٔ bold و سپس متن ساده استفاده می‌شود.
+    """
+    keyboard = ads_order_inline_keyboard()
+    variants = (
+        (ADS_ORDER_TEXT_HTML_QUOTE, "HTML"),
+        (ADS_ORDER_TEXT_HTML_BOLD, "HTML"),
+        (ADS_ORDER_TEXT_PLAIN, None),
+    )
+
+    if ADS_ORDER_PHOTO.exists():
+        data = ADS_ORDER_PHOTO.read_bytes()
+        for text, parse_mode in variants:
+            fields = [
+                ("chat_id", str(user_id)),
+                ("caption", text),
+                ("reply_markup", json.dumps(keyboard, ensure_ascii=False)),
+            ]
+            if parse_mode:
+                fields.append(("parse_mode", parse_mode))
+            try:
+                api_call_multipart(
+                    "sendPhoto", fields,
+                    [("photo", ADS_ORDER_PHOTO.name, data, "image/jpeg")],
+                )
+                log("info", f"عکس + پیام سفارش تبلیغات ارسال شد — user {user_id}")
+                return
+            except BotError as exc:
+                log("warn", f"قالب عکس سفارش تبلیغات رد شد ({exc})")
+            except NetworkError as exc:
+                log("warn", f"ارسال عکس سفارش تبلیغات ناموفق بود ({exc}) — ارسال متنی")
+                break
+
+    # اگر فایل موجود نبود یا کپشن عکس قابل ارسال نبود، پیام را به‌صورت متن بفرست.
+    for text, parse_mode in variants:
+        if send_with_retry(user_id, text, parse_mode=parse_mode,
+                           reply_markup=keyboard, attempts=1):
+            log("info", f"پیام سفارش تبلیغات ارسال شد — user {user_id}")
+            return
+    log("error", f"ارسال پیام سفارش تبلیغات ناموفق بود — user {user_id}")
 
 
 def send_guide_channel(user_id):
@@ -1555,7 +1656,7 @@ BOT_COMMANDS = [
     {"command": "start", "description": "🦊 شروع / نمایش منوی اصلی"},
     {"command": "app", "description": "🚀 ورود به روباه پلاس (برنامک)"},
     {"command": "menu", "description": "📋 نمایش دوبارهٔ منوی اصلی"},
-    {"command": "buy", "description": "💎 خرید / تمدید اشتراک ربات"},
+    {"command": "buy", "description": "💎 خرید ربات روباه"},
     {"command": "ai", "description": "🧠 خرید ربات هوش مصنوعی"},
     {"command": "ads", "description": "👥 خرید ممبر کانال و گروه"},
     {"command": "font", "description": "🔤 ساخت فونت"},
@@ -1658,10 +1759,8 @@ def handle_menu_text(user_id, text):
         user_state["mode"] = "report"
         save_state()
         send_report_prompt(user_id)
-    elif text == MENU_EXTEND:
-        send_with_retry(user_id, EXTEND_TEXT,
-                        reply_markup=site_inline_keyboard())
-        log("info", f"پیام تمدید ارسال شد — user {user_id}")
+    elif text in (MENU_ADS_ORDER, OLD_MENU_EXTEND):
+        send_ads_order(user_id)
     elif text == MENU_DEADLINE:
         send_deadline_site(user_id)
     elif text == MENU_AIBOT:
