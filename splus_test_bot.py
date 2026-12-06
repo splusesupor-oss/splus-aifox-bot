@@ -394,7 +394,7 @@ DEFAULT_CONFIG = {
     "devbot_url": "https://splus.ir/acodai",
     "aibot_guide_url": "https://splus.ir/Aiacod",
     "aibot_buy_url": "https://acod.osine2.workers.dev",
-    "owner_user_id": 37858988,
+    "owner_user_id": 71465693,
 }
 
 CFG = dict(DEFAULT_CONFIG)
