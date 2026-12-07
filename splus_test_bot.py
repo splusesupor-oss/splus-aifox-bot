@@ -35,7 +35,7 @@ AIFox — ربات سروش‌پلاس (Bot API رسمی) — @Aifox_bot
       کاربر جداگانه در data/ نگهداری می‌شود.
   7.7 ربات برنامه نویس -> عکس برنامه‌نویسی + متن بولد (HTML) + دکمهٔ
       شیشه‌ای «🤖 ورود به ربات @acodai» (آدرس از devbot_url در config.json)
-  8. ارسال گزارش کاربر به پشتیبان (@osine2) همراه با نام/username/
+  8. ارسال گزارش کاربر به مالک سراسری (@osine1) همراه با نام/username/
      شناسهٔ کاربر + نگاشت پایدار تیکت برای برگشت دقیق Reply
      پشتیبان به همان کاربر.
   9. سفارش تبلیغات -> عکس روباه با بلندگو + متن «سایت تبلیغات روباه»
@@ -378,7 +378,7 @@ DEFAULT_CONFIG = {
     "channel_title": "کانال روباه",
     "group_url": "https://splus.ir/joingroup/AI_hfuzaN9GGKPWF0MsDJg",
     "group_title": "گروه روباه",
-    "support_username": "osine2",
+    "support_username": "osine1",
     "site_url": "https://foxbot.osine2.workers.dev/",
     "game_site_url": "https://ai-fox.aifox-bot.workers.dev/",
     "deadline_site_url": "https://fox-robah.aifox-bot.workers.dev/",
@@ -931,16 +931,17 @@ def handle_verify_callback(callback):
 # ---------------------------------------------------------------------------
 
 def is_support_sender(sender):
-    sender_id = sender.get("id")
-    if sender_id is None:
-        return False
-    learned_id = STATE["learned"].get("support_user_id")
-    if learned_id is not None:
-        return sender_id == learned_id
-    support_username = str(CFG.get("support_username") or "").lower()
-    if not support_username:
-        return False
-    return (sender.get("username") or "").lower() == support_username
+    """Only the configured global owner may receive and answer support tickets.
+
+    Ignore historical learned support IDs/usernames: they may refer to a
+    previous account and must never override the owner's numeric identity.
+    """
+    return is_owner(sender.get("id"))
+
+
+def ticket_key(chat_id, message_id):
+    """Message IDs are only unique within a chat, not across old/new owners."""
+    return f"{chat_id}:{message_id}"
 
 
 def handle_support_message(message, support_user_id):
@@ -949,7 +950,7 @@ def handle_support_message(message, support_user_id):
     reply_to_id = reply_to.get("message_id")
     if reply_to_id is None:
         return False
-    target_user = STATE["tickets"].get(str(reply_to_id))
+    target_user = STATE["tickets"].get(ticket_key(support_user_id, reply_to_id))
     if target_user is None:
         return False
     reply_text = (message.get("text") or "").strip() or "(پاسخ بدون متن)"
@@ -972,10 +973,15 @@ def handle_report(message, user_id):
     first_name = sender.get("first_name") or "—"
     last_name = sender.get("last_name") or ""
     username = sender.get("username")
-    support_chat_id = (
-        STATE["learned"].get("support_user_id")
-        or "@" + str(CFG.get("support_username") or "osine2")
-    )
+    # Numeric global-owner ID is the sole destination, even when old runtime
+    # state retains the previous support account or a stale username.
+    try:
+        support_chat_id = int(CFG.get("owner_user_id"))
+        if support_chat_id <= 0:
+            raise ValueError("invalid owner ID")
+    except (TypeError, ValueError):
+        send_with_retry(user_id, REPORT_FAIL_TEXT)
+        return
     header = "\n".join([
         "📥 گزارش جدید از کاربر AIFox",
         f"👤 نام: {first_name} {last_name}".rstrip(),
@@ -998,7 +1004,7 @@ def handle_report(message, user_id):
         deliver_preserving_format(support_chat_id, message)
     support_message_id = (result or {}).get("message_id")
     if support_message_id is not None:
-        STATE["tickets"][str(support_message_id)] = user_id
+        STATE["tickets"][ticket_key(support_chat_id, support_message_id)] = user_id
         save_state()
     user_state = get_user_state(user_id)
     user_state["mode"] = "main"
@@ -2220,15 +2226,6 @@ def handle_update(update):
         send_with_retry(user_id, BLOCK_TEXT)
         return
 
-    # یادگیری شناسهٔ عددی پشتیبان از اولین پیام خودش
-    support_username = str(CFG.get("support_username") or "").lower()
-    if (support_username
-            and (sender.get("username") or "").lower() == support_username
-            and STATE["learned"].get("support_user_id") is None):
-        STATE["learned"]["support_user_id"] = user_id
-        save_state()
-        log("info", f"شناسهٔ پشتیبان ثبت شد: {user_id}")
-
     if is_start_message(message):
         user_state = record_user_name(sender, user_id)
         if user_state["verified"]:
@@ -2245,7 +2242,7 @@ def handle_update(update):
     text = (message.get("text") or "").strip()
 
     # دستورات مدیریتی مالک (فقط تایپی) — قبل از شاخهٔ پشتیبان:
-    # مالک خودش پشتیبان (@osine2) است؛ اگر اول support بررسی شود،
+    # مالک خودش پشتیبان است؛ اگر اول support بررسی شود،
     # دستوراتش به‌عنوان پیام پشتیبان بلعیده می‌شد. پشتیبانِ غیرمالک
     # به‌عنوان عضو ثبت نمی‌شود.
     if is_owner(user_id):
