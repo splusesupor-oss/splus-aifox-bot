@@ -6,7 +6,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import splus_test_bot as bot
 
-OWNER = 71465693
+OWNER = 71881594
 OLD = 37858988
 USER = 998877
 

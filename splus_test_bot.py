@@ -360,7 +360,7 @@ DEFAULT_CONFIG = {
     "ads_order_url": "https://robah-ads.foxora-ai.workers.dev/",
     "miniapp_url": "https://ai-fox.aifox-bot.workers.dev/",
     "devbot_url": "https://splus.ir/acodai",
-    "owner_user_id": 71465693,
+    "owner_user_id": 71881594,
 }
 
 CFG = dict(DEFAULT_CONFIG)
