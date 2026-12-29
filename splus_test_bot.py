@@ -940,7 +940,7 @@ def handle_report(message, user_id):
                      "sticker", "animation"))
     if not report_text and not has_media:
         send_with_retry(user_id, REPORT_NEED_TEXT, parse_mode="Markdown")
-        return
+        return True  # هنوز منتظر متن گزارش هستیم؛ از حالت گزارش خارج نشو
     first_name = sender.get("first_name") or "—"
     last_name = sender.get("last_name") or ""
     username = sender.get("username")
@@ -2228,10 +2228,18 @@ def handle_update(update):
             return
 
     if user_state.get("mode") == "report":
+        # هر تلاش گزارش (موفق یا ناموفق) فقط یک بار انجام می‌شود و بعد از آن
+        # کاربر به منوی اصلی برمی‌گردد تا بقیهٔ دکمه‌ها کار کنند.
+        waiting_for_text = False
         try:
-            handle_report(message, user_id)
+            waiting_for_text = bool(handle_report(message, user_id))
         except (NetworkError, BotError) as exc:
             log("error", f"خطا در ثبت گزارش: {exc}")
+        except Exception as exc:
+            log("error", f"خطای غیرمنتظره در ثبت گزارش: {exc!r}")
+        if not waiting_for_text:
+            user_state["mode"] = "main"
+            save_state()
         return
 
     # کاربر قدیمی (کیبورد منو را از قبل دارد) ولی وضعیتش پاک شده → تأیید خودکار
