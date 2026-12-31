@@ -318,7 +318,7 @@ ADS_CAPTION = (
     "دقت کنید که از 2 دقیقه تا 1 ساعت می‌تونه طول بکشه\n\n"
     "کاملا معتبر و رسمی\n\n"
     "💌سایت خرید راحت و بدون دردسر\n\n"
-    "https://soroush-plus.osine2.workers.dev/"
+    "https://soroush-plus.aifox-chat.workers.dev/"
 )
 
 # --- ربات برنامه نویس (@acodai) -------------------------------------------
@@ -356,7 +356,7 @@ DEFAULT_CONFIG = {
     "game_site_url": "https://ai-fox.aifox-bot.workers.dev/",
     "deadline_site_url": "https://fox-robah.aifox-bot.workers.dev/",
     "guide_channel_url": "https://splus.ir/Plunfox",
-    "ads_site_url": "https://soroush-plus.osine2.workers.dev/",
+    "ads_site_url": "https://soroush-plus.aifox-chat.workers.dev/",
     "ads_order_url": "https://robah-ads.foxora-ai.workers.dev/",
     "miniapp_url": "https://ai-fox.aifox-bot.workers.dev/",
     "devbot_url": "https://splus.ir/acodai",
