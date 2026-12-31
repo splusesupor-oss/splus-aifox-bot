@@ -235,7 +235,7 @@ DEFAULT_CONFIG = {
     "game_site_url": "https://ai-fox.aifox-bot.workers.dev/",
     "deadline_site_url": "https://fox-robah.aifox-bot.workers.dev/",
     "guide_channel_url": "https://splus.ir/Plunfox",
-    "ads_site_url": "https://soroush-ads.osine2.workers.dev/",
+    "ads_site_url": "https://soroush-plus.plusainew.workers.dev/",
     "miniapp_url": "https://ai-fox.aifox-bot.workers.dev/",
     "owner_user_id": 37858988,
 }
